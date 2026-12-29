@@ -67,7 +67,7 @@ a {
 }
 
 .topbar-inner {
-  max-width: 1080px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 12px 20px;
   display: flex;
@@ -137,7 +137,7 @@ a {
    CONTENEDOR Y HERO CON DOBLE CONTORNO
    ========================================================= */
 .wrap {
-  max-width: 1080px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 28px 20px 60px;
   display: flex;
@@ -288,7 +288,7 @@ h1 {
    ========================================================= */
 .portal-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
 
@@ -563,7 +563,7 @@ h1 {
 }
 
 .footer-inner {
-  max-width: 1080px;
+  max-width: 1160px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -605,5 +605,179 @@ h1 {
   .portal-card,
   .legal-card {
     padding: 22px 18px;
+  }
+}
+/* =========================================================
+   V2: PORTAL AUTÓNOMOS (MENTA), 3 COLUMNAS Y HOJA DE RUTA
+   ========================================================= */
+.pill-mint { background: var(--mint-soft); }
+.btn-mint { background: var(--mint); color: var(--ink); }
+
+.count-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  padding: 2px 8px;
+  border-radius: 7px;
+}
+
+.theme-mint {
+  border-top: 10px solid var(--mint);
+  box-shadow: 6px 6px 0 var(--mint), 6px 6px 0 2.5px var(--ink);
+}
+
+.theme-mint .cat-tag { background: var(--mint-soft); }
+
+.theme-mint .quick-links a:hover {
+  background: var(--mint-soft);
+  transform: translateX(3px);
+}
+
+/* Bloque destacado Próximo Lanzamiento dentro de En Desarrollo */
+.next-release-card {
+  background: var(--violet-soft);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.next-release-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--violet);
+  border: 2px solid var(--ink);
+}
+
+.release-badge {
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+}
+
+.next-release-card h3 {
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.next-release-card p {
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+}
+
+.next-release-card code {
+  font-weight: 800;
+  background: var(--surface);
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--ink);
+}
+
+/* Lista estructurada de roadmap */
+.roadmap-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.roadmap-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 2px dashed var(--ink);
+  background: var(--paper);
+}
+
+.roadmap-list li div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.roadmap-list strong {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.roadmap-list span {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.rm-tag {
+  flex-shrink: 0;
+  font-size: 0.7rem !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--ink) !important;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+.tag-blue { background: var(--blue-soft); }
+.tag-coral { background: var(--coral-soft); }
+.tag-yellow { background: var(--yellow-soft); }
+.tag-mint { background: var(--mint-soft); }
+
+.contact-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+@media (max-width: 1020px) {
+  .portal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Evita tarjeta huérfana cuando hay número impar (3 portales) */
+  .portal-grid > .portal-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+  .portal-grid > .portal-card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .roadmap-list li {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
