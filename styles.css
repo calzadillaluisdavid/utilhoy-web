@@ -288,7 +288,7 @@ h1 {
    ========================================================= */
 .portal-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
 
@@ -779,5 +779,36 @@ h1 {
   .roadmap-list li {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+/* =========================================================
+   V3: PORTAL MECANOGRAFÍA (VIOLETA) Y CUADRÍCULA 2x2 LIMPIA
+   ========================================================= */
+.pill-violet { background: var(--violet-soft); }
+.btn-violet { background: var(--violet); color: #FFFFFF; }
+
+.portal-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.portal-grid > .portal-card:last-child:nth-child(odd) {
+  grid-column: auto;
+}
+
+.theme-violet {
+  border-top: 10px solid var(--violet);
+  box-shadow: 6px 6px 0 var(--violet), 6px 6px 0 2.5px var(--ink);
+}
+
+.theme-violet .cat-tag { background: var(--violet-soft); }
+
+.theme-violet .quick-links a:hover {
+  background: var(--violet-soft);
+  transform: translateX(3px);
+}
+
+@media (max-width: 780px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
   }
 }
