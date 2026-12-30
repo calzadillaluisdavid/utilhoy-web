@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://utilhoy.com.es/sitemap.xml
+Sitemap: https://utilhoy.com.es/sitemap-index.xml
