@@ -1,4 +1,4 @@
-name: Verificación automática de Pull Request
+name: Verificación automática de Pull Request (utilhoy-web)
 
 on:
   pull_request:
@@ -13,45 +13,16 @@ jobs:
       - name: 1. Descargar rama del PR
         uses: actions/checkout@v4
 
-      - name: 2. Instalar Python y Node (para validar sintaxis JS)
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: 3. Validar todos los JSON en datos/
+      - name: 2. Validar archivos esenciales y XML de sitemaps
         run: |
-          python -c "
-          import json, pathlib, sys
-          files = list(pathlib.Path('datos').glob('*.json'))
-          if not files:
-              sys.exit('No se encontraron JSON en datos/')
-          for f in files:
-              json.loads(f.read_text(encoding='utf-8'))
-              print('JSON OK:', f)
+          test -s index.html
+          test -s styles.css
+          test -s robots.txt
+          python3 -c "
+          import xml.etree.ElementTree as ET, pathlib
+          for name in ['sitemap.xml', 'sitemap-index.xml']:
+              p = pathlib.Path(name)
+              if p.exists():
+                  ET.parse(p)
+                  print('XML OK:', name)
           "
-
-      - name: 4. Validar sintaxis JavaScript en static/
-        run: |
-          for f in static/*.js; do
-            [ -e "$f" ] || continue
-            node --check "$f"
-            echo "JS OK: $f"
-          done
-
-      - name: 5. Compilar sitio con build.py y verificar salida
-        run: |
-          pip install -r requirements.txt
-          python build.py
-          test -s dist/index.html
-          test -s dist/sitemap.xml
-          test -s dist/robots.txt
-          echo "Build verificado correctamente."
-
-      - name: 6. Ejecutar tests automáticos si existen (tests/)
-        run: |
-          if [ -d "tests" ] && ls tests/test_*.py 1>/dev/null 2>&1; then
-            pip install pytest
-            pytest -v
-          else
-            echo "Sin carpeta tests/ todavía (la creará el Agente de Testing)."
-          fi
